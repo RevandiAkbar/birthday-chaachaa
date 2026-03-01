@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sayang 🤍</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:'Segoe UI', cursive;
+background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffb6c1);
+text-align:center;
+min-height:100vh;
+padding:20px;
+}
+
+/* container utama */
+.container{
+max-width:500px;
+margin:auto;
+}
+
+/* foto */
+.photo{
+width:100%;
+max-width:320px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+/* tombol */
+button{
+background:white;
+border:none;
+padding:15px 25px;
+border-radius:25px;
+font-size:16px;
+color:#ff4d88;
+cursor:pointer;
+margin-top:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* frame text */
+.text-box{
+
+background:white;
+padding:30px 25px;
+border-radius:30px;
+margin-top:25px;
+
+font-size:clamp(14px,3.5vw,17px);
+line-height:1.8;
+
+color:#ff4d88;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.15),
+0 0 0 8px rgba(255,255,255,0.2);
+
+animation:fadeUp 1.5s ease;
+
+}
+
+.hidden{
+display:none;
+}
+
+/* animasi muncul */
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+font-size:18px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<img src="chaachaa.png" class="photo">
+
+<br>
+
+<!-- ditambahkan id -->
+<button id="btnSayang" onclick="showMessage()">Klik ini ya sayang 🤍</button>
+
+<div class="text-box hidden" id="message">
+
+Happy birthday, sayangku, Chaachaa 🤍<br><br>
+
+Hari ini harusnya jadi hari paling bahagia buat kamu, tapi malah aku jadi salah satu alasan kenapa kamu sedih pagi tadi. Dan itu jujur bikin aku ngerasa gagal jadi orang yang harusnya jagain senyum kamu, bukan malah ngilangin.<br><br>
+
+Aku cuma mau kamu tau, dari semua hal di hidup aku, kamu tetap yang paling berharga. Berantem kita gak pernah bikin aku kurang sayang sama kamu, justru bikin aku makin sadar betapa pentingnya kamu buat aku. Kamu itu rumah, tempat aku pulang, tempat aku nyaman, dan tempat aku selalu mau kembali.<br><br>
+
+Di ulang tahun kamu ini, aku gak berharap apa-apa selain kamu bisa ngerasa dicintai, dihargai, dan dipilih. Karena sejauh apapun kita sempet saling nyakitin, aku tetap milih kamu. Selalu kamu.<br><br>
+
+Maafin aku ya, sayang. Dan terima kasih sudah lahir dan jadi bagian terindah di hidup aku.<br><br>
+
+I love you more than yesterday, and I will love you more tomorrow. 🤍
+
+</div>
+
+</div>
+
+<script>
+
+function showMessage(){
+
+// tampilkan pesan
+document.getElementById("message").classList.remove("hidden");
+
+// sembunyikan tombol
+document.getElementById("btnSayang").style.display = "none";
+
+}
+
+/* animasi hati */
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="🩷";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
